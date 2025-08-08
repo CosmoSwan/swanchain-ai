@@ -7,10 +7,12 @@ import PricesTable from "@/components/prices-table";
 export default function Home() {
   return (
     <main id="top">
-      {/* Price bar above hero */}
-      <div className="max-w-4xl mx-auto px-6 pt-8 mb-12">
-        <PriceBar />
-      </div>
+      {/* Price bar section on dark background with equal spacing above/below */}
+      <section className="bg-black">
+        <div className="max-w-4xl mx-auto px-6 py-20">
+          <PriceBar />
+        </div>
+      </section>
 
       <Hero />
 
