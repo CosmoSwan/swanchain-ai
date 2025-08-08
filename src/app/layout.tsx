@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import Nav from "@/components/nav";
 
 export const metadata: Metadata = {
   title: "SwanChain.ai",
@@ -9,7 +10,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="bg-black text-zinc-100">
-      <body>{children}</body>
+      <body className="antialiased">
+        <Nav />
+        {children}
+      </body>
     </html>
   );
 }
