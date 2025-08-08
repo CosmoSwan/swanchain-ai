@@ -5,10 +5,13 @@ import usd from "@/data/prices.usd.json";
 const byYear = Object.fromEntries(btc.map((r) => [r.date.slice(0, 4), r.btc_usd]));
 const years = Object.keys(byYear);
 const labels = years.slice();
-// Format the last entry with Month Year (e.g., "Aug 2025")
+// Format the last entry with Month Year (stable, no timezone issues)
 if (btc.length > 0) {
-  const lastDate = new Date(`${btc[btc.length - 1].date}T00:00:00Z`);
-  const lastLabel = lastDate.toLocaleString("en-US", { month: "short", year: "numeric" });
+  const last = btc[btc.length - 1].date; // yyyy-mm-dd
+  const [y, m] = last.split("-");
+  const monthIdx = Math.max(1, Math.min(12, parseInt(m, 10)));
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const lastLabel = `${monthNames[monthIdx - 1]} ${y}`;
   labels[labels.length - 1] = lastLabel;
 }
 
