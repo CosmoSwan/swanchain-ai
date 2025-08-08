@@ -21,9 +21,9 @@ export default function PriceBar({
   const milePct = Math.max(0, Math.min(1, milestone / target));
 
   return (
-    <div className="border border-zinc-800 rounded-2xl p-4">
+    <div className="border border-zinc-800 rounded-2xl p-5">
       {/* Labels row above the bar */}
-      <div className="relative h-6 mb-2">
+      <div className="relative h-6 mb-3">
         <div className="absolute left-0 top-0 text-sm text-zinc-200">current</div>
         <div
           className="absolute top-0 -translate-x-1/2 text-sm text-yellow-300"
@@ -50,7 +50,7 @@ export default function PriceBar({
       </div>
 
       {/* Captions */}
-      <div className="mt-2 flex items-center justify-between text-sm">
+      <div className="mt-3 flex items-center justify-between text-sm">
         <div className="font-mono">${formatUsd(currentUsd)}</div>
         <div className="font-mono text-zinc-300">${formatUsd(target)}</div>
       </div>

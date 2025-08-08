@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <main id="top">
       {/* Price bar above hero */}
-      <div className="max-w-4xl mx-auto px-6 pt-6">
+      <div className="max-w-4xl mx-auto px-6 pt-8 mb-12">
         <PriceBar />
       </div>
 
