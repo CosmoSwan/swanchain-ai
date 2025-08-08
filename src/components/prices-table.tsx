@@ -5,6 +5,8 @@ import usd from "@/data/prices.usd.json";
 const byYear = Object.fromEntries(btc.map((r) => [r.date.slice(0, 4), r.btc_usd]));
 const years = Object.keys(byYear);
 const labels = years.slice();
+const BASELINE_YEAR = "2020";
+const baselineYear = years.includes(BASELINE_YEAR) ? BASELINE_YEAR : years[0];
 // Format the last entry with Month Year (stable, no timezone issues)
 if (btc.length > 0) {
   const last = btc[btc.length - 1].date; // yyyy-mm-dd
@@ -37,12 +39,12 @@ export default function PricesTable() {
                 {labels[idx]} (sats)
               </th>
             ))}
-            <th className="text-right p-3">Change vs {years[0]}</th>
+            <th className="text-right p-3">Change vs {baselineYear}</th>
           </tr>
         </thead>
         <tbody>
           {usd.map((row: any) => {
-            const first = toSats(row[years[0]], years[0]);
+            const first = toSats(row[baselineYear], baselineYear);
             const last = toSats(row[years[years.length - 1]], years[years.length - 1]);
             const change = ((1 - last / first) * 100).toFixed(0);
             return (
