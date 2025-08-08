@@ -1,7 +1,6 @@
 import Section from "@/components/section";
 import { books, videos, notes } from "@/data/resources";
 import { ResourceCard } from "@/components/resource-card";
-import YouTubeEmbed from "@/components/youtube-embed";
 
 export default function Page() {
   return (
@@ -18,9 +17,7 @@ export default function Page() {
 
       <Section title="Videos">
         <div className="grid md:grid-cols-2 gap-4">
-          {videos.map((v) => (
-            <YouTubeEmbed key={v.title} url={v.url} title={v.title} />
-          ))}
+          {videos.map((v) => <ResourceCard key={v.title} {...v} />)}
         </div>
       </Section>
 
