@@ -7,6 +7,11 @@ import PricesTable from "@/components/prices-table";
 export default function Home() {
   return (
     <main id="top">
+      {/* Price bar above hero */}
+      <div className="max-w-4xl mx-auto px-6 pt-6">
+        <PriceBar />
+      </div>
+
       <Hero />
 
       {/* Solution */}
@@ -25,7 +30,6 @@ export default function Home() {
         <p>
           Inflation belongs to fiat. Measure in sats and watch real-world prices fall over time.
         </p>
-        <div className="mt-6"><PriceBar /></div>
         <div className="mt-6"><PricesTable /></div>
       </Section>
 
