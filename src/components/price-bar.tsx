@@ -6,7 +6,7 @@ function formatUsd(value: number): string {
 
 export default function PriceBar({
   current,
-  target = 8_000_000,
+  target = 4_400_000,
   label = "Current Bitcoin price",
   milestone = 1_100_000,
 }: {
@@ -24,14 +24,14 @@ export default function PriceBar({
     <div className="border border-zinc-800 rounded-2xl p-4">
       <div className="relative h-3 rounded-full bg-zinc-900">
         {/* Labels above: current, milestone, target */}
-        <div className="absolute -top-6 left-0 px-1 py-0.5 rounded bg-black/70 text-[10px] text-zinc-200">current</div>
+        <div className="absolute -top-6 left-0 px-1 py-0.5 rounded text-sm text-zinc-200">current</div>
         <div
-          className="absolute -top-6 px-1 py-0.5 rounded bg-black/70 text-[10px] text-yellow-300"
+          className="absolute -top-6 px-1 py-0.5 rounded text-sm text-yellow-300"
           style={{ left: `calc(${(milePct * 100).toFixed(2)}% - 24px)` }}
         >
           BTC&gt;Gold
         </div>
-        <div className="absolute -top-6 right-0 px-1 py-0.5 rounded bg-black/70 text-[10px] text-zinc-200">Bitcoin Standard ✅</div>
+        <div className="absolute -top-6 right-0 px-1 py-0.5 rounded text-sm text-zinc-200">Bitcoin Standard ✅</div>
         <div
           className="h-full bg-orange-500 rounded-full"
           style={{ width: `${(pct * 100).toFixed(2)}%` }}
