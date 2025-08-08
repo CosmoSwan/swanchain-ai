@@ -21,16 +21,16 @@ export default function PriceBar({
   const milePct = Math.max(0, Math.min(1, milestone / target));
 
   return (
-    <div className="border border-zinc-800 rounded-2xl p-4">
+    <div className="border border-zinc-800 rounded-2xl p-4 pt-8">
       <div className="relative h-3 rounded-full bg-zinc-900">
-        {/* Labels above: milestone, target (move 'current' below to reduce crowding) */}
+        {/* Labels above: milestone, target, spaced within container */}
         <div
-          className="absolute -top-7 -translate-x-1/2 whitespace-nowrap text-xs text-yellow-300"
+          className="absolute top-0 -translate-x-1/2 whitespace-nowrap text-xs text-yellow-300 pointer-events-none"
           style={{ left: `${(milePct * 100).toFixed(2)}%` }}
         >
           BTC&gt;Gold
         </div>
-        <div className="absolute -top-7 right-0 whitespace-nowrap text-xs text-zinc-200">Bitcoin Standard ✅</div>
+        <div className="absolute top-0 right-0 whitespace-nowrap text-xs text-zinc-200 pointer-events-none">Bitcoin Standard ✅</div>
         <div
           className="h-full bg-orange-500 rounded-full"
           style={{ width: `${(pct * 100).toFixed(2)}%` }}
