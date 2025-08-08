@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section className="hero-bg min-h-[70vh] grid place-items-center text-center px-6 py-12 md:py-16">
+    <section className="hero-bg min-h-[60vh] grid place-items-center text-center px-6 py-8 md:py-12">
       <div className="max-w-3xl mx-auto">
         <motion.h1
           className="text-5xl md:text-7xl font-semibold tracking-tight"
@@ -15,7 +15,7 @@ export default function Hero() {
         </motion.h1>
 
         <motion.p
-          className="mt-4 text-zinc-300 text-base md:text-lg leading-relaxed"
+          className="mt-3 text-zinc-300 text-base md:text-lg leading-relaxed"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
@@ -25,7 +25,7 @@ export default function Hero() {
         </motion.p>
 
         <motion.div
-          className="mt-6 text-sm text-zinc-400"
+          className="mt-5 text-sm text-zinc-400"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
