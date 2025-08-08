@@ -23,6 +23,15 @@ export default function PriceBar({
   return (
     <div className="border border-zinc-800 rounded-2xl p-4">
       <div className="relative h-3 rounded-full bg-zinc-900 overflow-hidden">
+        {/* Labels above: current, milestone, target */}
+        <div className="absolute -top-5 left-0 text-[10px] text-zinc-300">current</div>
+        <div
+          className="absolute -top-5 text-[10px] text-yellow-400"
+          style={{ left: `calc(${(milePct * 100).toFixed(2)}% - 24px)` }}
+        >
+          BTC&gt;Gold
+        </div>
+        <div className="absolute -top-5 right-0 text-[10px] text-zinc-300">Bitcoin Standard ✅</div>
         <div
           className="h-full bg-orange-500"
           style={{ width: `${(pct * 100).toFixed(2)}%` }}
@@ -33,7 +42,6 @@ export default function PriceBar({
           className="absolute top-1/2 -translate-y-1/2"
           style={{ left: `${(milePct * 100).toFixed(2)}%` }}
         >
-          <div className="absolute -top-4 -translate-x-1/2 text-[10px] text-yellow-400">BTC&gt;Gold</div>
           <div className="h-4 w-[2px] bg-yellow-400" />
         </div>
       </div>
