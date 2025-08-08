@@ -13,7 +13,7 @@ const links = [
 
 export default function Nav() {
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-900/80 bg-black/60 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-zinc-900/80 bg-black/70 backdrop-blur">
       <div className="max-w-4xl mx-auto px-6 h-20 flex items-center justify-between">
         <Link href="#top" className="font-semibold tracking-tight">
           SwanChain

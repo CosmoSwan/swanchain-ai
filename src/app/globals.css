@@ -13,7 +13,7 @@ a { @apply underline-offset-2 hover:underline; }
 .hero-bg::before {
   content: "";
   position: absolute;
-  inset: -20% -10% -10% -10%;
+  inset: 0 -10% -10% -10%;
   background:
     radial-gradient(60vw 60vw at 50% -10%, rgba(247,147,26,0.12), transparent 50%),
     radial-gradient(30vw 30vw at 80% 20%, rgba(255,255,255,0.06), transparent 60%),
