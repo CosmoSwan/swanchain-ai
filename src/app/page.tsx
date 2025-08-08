@@ -9,7 +9,7 @@ export default function Home() {
     <main id="top">
       {/* Price bar section on dark background with equal spacing above/below */}
       <section className="bg-black">
-        <div className="max-w-4xl mx-auto px-6 pt-[80px] pb-[80px]">
+        <div className="max-w-4xl mx-auto px-6 pt-[50px] pb-[50px]">
           <PriceBar />
         </div>
       </section>
