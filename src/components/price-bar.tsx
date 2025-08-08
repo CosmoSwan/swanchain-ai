@@ -23,14 +23,15 @@ export default function PriceBar({
   return (
     <div className="border border-zinc-800 rounded-2xl p-4 pt-8">
       <div className="relative h-3 rounded-full bg-zinc-900">
-        {/* Labels above: milestone, target, spaced within container */}
+        {/* Labels above: current, milestone, target */}
+        <div className="absolute top-0 left-0 whitespace-nowrap text-sm text-zinc-200 pointer-events-none">current</div>
         <div
-          className="absolute top-0 -translate-x-1/2 whitespace-nowrap text-xs text-yellow-300 pointer-events-none"
+          className="absolute top-0 -translate-x-1/2 whitespace-nowrap text-sm text-yellow-300 pointer-events-none"
           style={{ left: `${(milePct * 100).toFixed(2)}%` }}
         >
           BTC&gt;Gold
         </div>
-        <div className="absolute top-0 right-0 whitespace-nowrap text-xs text-zinc-200 pointer-events-none">Bitcoin Standard ✅</div>
+        <div className="absolute top-0 right-0 whitespace-nowrap text-sm text-zinc-200 pointer-events-none">Bitcoin Standard ✅</div>
         <div
           className="h-full bg-orange-500 rounded-full"
           style={{ width: `${(pct * 100).toFixed(2)}%` }}
@@ -45,7 +46,7 @@ export default function PriceBar({
         </div>
       </div>
       <div className="mt-2 flex items-center justify-between text-sm">
-        <div className="font-mono">${formatUsd(currentUsd)} <span className="text-zinc-400">current</span></div>
+        <div className="font-mono">${formatUsd(currentUsd)}</div>
         <div className="font-mono text-zinc-300">${formatUsd(target)}</div>
       </div>
     </div>
