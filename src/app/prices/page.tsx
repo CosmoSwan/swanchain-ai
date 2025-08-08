@@ -10,7 +10,7 @@ export default function Page() {
           Inflation belongs to fiat. Measure in sats and watch real-world prices fall over time. Update once a year — the direction stays the same.
         </p>
         <div className="mt-6">
-          <PriceBar label="Bitcoin $116,000 vs $8,000,000 target" />
+          <PriceBar />
         </div>
         <div className="mt-6"><PricesTable /></div>
       </Section>

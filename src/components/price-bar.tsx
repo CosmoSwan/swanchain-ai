@@ -22,10 +22,6 @@ export default function PriceBar({
 
   return (
     <div className="border border-zinc-800 rounded-2xl p-4">
-      <div className="flex items-end justify-between mb-2 text-xs text-zinc-400">
-        <span>{label}</span>
-        <span>Target</span>
-      </div>
       <div className="relative h-3 rounded-full bg-zinc-900 overflow-hidden">
         <div
           className="h-full bg-orange-500"
@@ -37,15 +33,13 @@ export default function PriceBar({
           className="absolute top-1/2 -translate-y-1/2"
           style={{ left: `${(milePct * 100).toFixed(2)}%` }}
         >
-          <div className="h-4 w-[2px] bg-orange-400" />
+          <div className="absolute -top-4 -translate-x-1/2 text-[10px] text-yellow-400">BTC&gt;Gold</div>
+          <div className="h-4 w-[2px] bg-yellow-400" />
         </div>
       </div>
       <div className="mt-2 flex items-center justify-between text-sm">
         <div className="font-mono">${formatUsd(currentUsd)}</div>
-        <div className="flex items-center gap-4">
-          <div className="text-xs text-zinc-300">BTC&gt;Gold ${formatUsd(milestone)}</div>
-          <div className="font-mono text-zinc-300">${formatUsd(target)}</div>
-        </div>
+        <div className="font-mono text-zinc-300">${formatUsd(target)}</div>
       </div>
     </div>
   );
