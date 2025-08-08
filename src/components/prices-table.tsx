@@ -15,8 +15,14 @@ if (btc.length > 0) {
   labels[labels.length - 1] = lastLabel;
 }
 
-function toBTC(dollars: number, year: string) {
-  return dollars / (byYear[year] ?? dollars);
+function toSats(dollars: number, year: string) {
+  const btcUsd = byYear[year] ?? 0;
+  if (!btcUsd) return 0;
+  return (dollars / btcUsd) * 100_000_000; // sats
+}
+
+function formatSats(value: number) {
+  return Math.round(value).toLocaleString("en-US");
 }
 
 export default function PricesTable() {
@@ -28,7 +34,7 @@ export default function PricesTable() {
             <th className="text-left p-3">Asset</th>
             {years.map((year, idx) => (
               <th key={year} className="text-right p-3">
-                {labels[idx]} (BTC)
+                {labels[idx]} (sats)
               </th>
             ))}
             <th className="text-right p-3">Change vs {years[0]}</th>
@@ -36,15 +42,15 @@ export default function PricesTable() {
         </thead>
         <tbody>
           {usd.map((row: any) => {
-            const first = toBTC(row[years[0]], years[0]);
-            const last = toBTC(row[years[years.length - 1]], years[years.length - 1]);
+            const first = toSats(row[years[0]], years[0]);
+            const last = toSats(row[years[years.length - 1]], years[years.length - 1]);
             const change = ((1 - last / first) * 100).toFixed(0);
             return (
               <tr key={row.name} className="border-t border-zinc-800">
                 <td className="p-3">{row.name}</td>
                 {years.map((year, idx) => (
                   <td key={labels[idx]} className="p-3 text-right font-mono">
-                    {toBTC(row[year], year).toFixed(6)}
+                    {formatSats(toSats(row[year], year))}
                   </td>
                 ))}
                 <td className="p-3 text-right text-emerald-400">↓ {change}%</td>
